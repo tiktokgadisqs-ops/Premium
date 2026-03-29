@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Status Akaun</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#0f172a,#020617);
+color:white;
+overflow:hidden;
+}
+
+/* WAKTU DI ATAS */
+
+.top-time{
+position:absolute;
+top:20px;
+width:100%;
+text-align:center;
+font-size:14px;
+opacity:0.9;
+letter-spacing:1px;
+}
+
+/* PARTICLE BACKGROUND */
+
+.particles span{
+position:absolute;
+width:4px;
+height:4px;
+background:#ffffff;
+border-radius:50%;
+animation:animate 10s linear infinite;
+opacity:0.6;
+}
+
+@keyframes animate{
+0%{transform:translateY(100vh) scale(0)}
+100%{transform:translateY(-10vh) scale(1)}
+}
+
+/* CARD */
+
+.card{
+position:relative;
+z-index:2;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:420px;
+box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+/* TITLE */
+
+.title{
+font-size:22px;
+font-weight:600;
+margin-bottom:15px;
+color:#facc15;
+}
+
+.text{
+font-size:15px;
+line-height:1.7;
+opacity:0.9;
+margin-bottom:25px;
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-block;
+padding:12px 25px;
+background:linear-gradient(90deg,#facc15,#f59e0b);
+border-radius:30px;
+text-decoration:none;
+color:black;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px rgba(250,204,21,0.6);
+}
+
+.footer{
+margin-top:20px;
+font-size:12px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- JAM MALAYSIA DI ATAS -->
+<div class="top-time" id="timeMalaysia">
+Memuatkan waktu Malaysia...
+</div>
+
+<!-- PARTICLES -->
+
+<div class="particles">
+<script>
+for(let i=0;i<60;i++){
+let span=document.createElement("span");
+span.style.left=Math.random()*100+"%";
+span.style.animationDuration=(5+Math.random()*10)+"s";
+span.style.animationDelay=Math.random()*5+"s";
+document.querySelector(".particles").appendChild(span);
+}
+</script>
+</div>
+
+<!-- CARD -->
+
+<div class="card">
+
+<div class="title">
+Status Akaun
+</div>
+
+<div class="text">
+Akaun anda pada masa ini <b>belum menyokong akses Premium</b> atau masih belum dikemas kini kepada versi Premium.
+<br><br>
+Bagi memastikan semua fungsi dapat digunakan dengan sempurna, sila lakukan proses <b>kemas kini Premium</b> terlebih dahulu.
+<br><br>
+Untuk maklumat lanjut, sila hubungi pihak pentadbiran.
+</div>
+
+<a class="btn" href="https://wa.me/601164171418">
+Hubungi Pentadbir
+</a>
+
+<div class="footer">
+Sokongan pelanggan tersedia melalui WhatsApp rasmi pentadbiran.
+</div>
+
+</div>
+
+<script>
+
+/* JAM MALAYSIA GMT+8 */
+
+function updateTime(){
+let options={
+timeZone:"Asia/Kuala_Lumpur",
+weekday:"long",
+year:"numeric",
+month:"long",
+day:"numeric",
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit"
+};
+
+let malaysiaTime=new Intl.DateTimeFormat("ms-MY",options).format(new Date());
+document.getElementById("timeMalaysia").innerHTML=
+malaysiaTime+" (Waktu Malaysia)";
+}
+
+setInterval(updateTime,1000);
+updateTime();
+
+</script>
+
+</body>
+</html>
